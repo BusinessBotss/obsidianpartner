@@ -1,12 +1,16 @@
 <!doctype html>
 <html lang="en">
- <head><script src="/_sdk/telemetry_sdk.js"></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Obsidian Black Nights</title>
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600&amp;family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --ink: #090909;
@@ -16,10 +20,18 @@
       --gold: #b59a6a;
       --gold-soft: #8f7855;
       --line: rgba(238,232,221,.18);
+      --vh: 1vh;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--ink); }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--ink);
+    }
+
     body {
       margin: 0;
       color: var(--cream);
@@ -28,9 +40,14 @@
       overflow-x: hidden;
     }
 
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
     .page-shell {
       width: 100%;
-      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      min-height: 100vh;
       position: relative;
       overflow: hidden;
       background:
@@ -44,7 +61,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 20;
-      opacity: .1;
+      opacity: .08;
       background-image: radial-gradient(rgba(255,255,255,.14) .6px, transparent .6px);
       background-size: 4px 4px;
       mix-blend-mode: soft-light;
@@ -55,8 +72,10 @@
       top: 0;
       left: 0;
       width: 100%;
-      z-index: 30;
+      z-index: 50;
       padding: 28px 42px 0;
+      background: linear-gradient(180deg, rgba(9,9,9,.82), rgba(9,9,9,0));
+      pointer-events: none;
     }
 
     .header-inner {
@@ -64,6 +83,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 24px;
+      pointer-events: auto;
     }
 
     .brand {
@@ -111,7 +131,7 @@
       position: fixed;
       top: 50%;
       right: 28px;
-      z-index: 25;
+      z-index: 60;
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
@@ -136,21 +156,17 @@
       transform: scale(1.25);
     }
 
-    .side-dot:focus-visible,
-    .editorial-button:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 5px;
-    }
-
     .section {
-      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      min-height: 100vh;
       position: relative;
       display: flex;
       align-items: center;
-      overflow: hidden;
+      overflow: visible;
     }
 
-    .serif { font-family: 'Playfair Display', serif; }
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
 
     .editorial-kicker {
       font-size: 10px;
@@ -162,8 +178,8 @@
 
     .section-title {
       margin-top: 20px;
-      max-width: 760px;
-      font-size: clamp(46px, 6vw, 86px);
+      max-width: 820px;
+      font-size: clamp(42px, 6vw, 86px);
       line-height: 1;
       letter-spacing: -.04em;
       font-weight: 400;
@@ -171,7 +187,7 @@
 
     .section-copy {
       margin-top: 28px;
-      max-width: 520px;
+      max-width: 580px;
       font-size: 14px;
       line-height: 1.9;
       color: rgba(238,232,221,.68);
@@ -188,22 +204,34 @@
       transform: translateY(0);
     }
 
-    .hero {
-      padding: 120px 8vw 72px;
+    .hero,
+    .split-section,
+    .experience,
+    .services,
+    .investment,
+    .milestones,
+    .closing,
+    .provenance {
+      padding: 120px 8vw;
     }
 
-    .hero-grid {
+    .hero-grid,
+    .split-grid,
+    .experience-grid,
+    .services-grid,
+    .investment-layout,
+    .closing-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr);
+      grid-template-columns: minmax(0,.95fr) minmax(360px,1fr);
       gap: 7vw;
       align-items: center;
     }
 
     .hero-title {
       margin-top: 24px;
-      max-width: 820px;
-      font-size: clamp(68px, 8vw, 128px);
+      max-width: 860px;
+      font-size: clamp(64px, 8vw, 128px);
       line-height: .95;
       letter-spacing: -.055em;
       font-weight: 400;
@@ -211,7 +239,7 @@
 
     .hero-copy {
       margin-top: 28px;
-      max-width: 430px;
+      max-width: 480px;
       color: rgba(238,232,221,.72);
       line-height: 1.85;
       font-size: 14px;
@@ -219,7 +247,6 @@
 
     .hero-visual {
       position: relative;
-      min-height: 72vh;
     }
 
     .hero-visual::before {
@@ -230,22 +257,16 @@
       z-index: 0;
     }
 
-    .hero-visual::after {
-      content: "";
-      position: absolute;
-      inset: auto 10% 6% -12%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(181,154,106,.65), transparent);
-      z-index: 2;
-    }
-
-    .hero-image {
+    .hero-image,
+    .opportunity-image,
+    .experience-image,
+    .closing-image {
       position: relative;
       z-index: 1;
       width: 100%;
-      height: 72vh;
+      height: 68vh;
       object-fit: cover;
-      filter: brightness(.82) saturate(.86) contrast(1.05);
+      filter: brightness(.8) saturate(.86) contrast(1.05);
       box-shadow: 0 28px 80px rgba(0,0,0,.52);
     }
 
@@ -280,27 +301,36 @@
     }
 
     @keyframes cuePulse {
-      0%,100% { opacity: .35; transform: translateY(-4px); }
-      50% { opacity: 1; transform: translateY(4px); }
+      0%,100% {
+        opacity: .35;
+        transform: translateY(-4px);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(4px);
+      }
     }
 
-    .split-section,
-    .experience,
-    .services,
-    .investment,
-    .milestones,
-    .closing {
-      padding: 110px 8vw;
-    }
-
-    .split-grid,
-    .experience-grid,
-    .closing-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0,.92fr) minmax(360px,1fr);
-      gap: 7vw;
+    .editorial-button {
+      margin-top: 34px;
+      display: inline-flex;
       align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(181,154,106,.65);
+      background: transparent;
+      color: var(--cream);
+      padding: 15px 20px;
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .28s ease;
+    }
+
+    .editorial-button:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #111;
     }
 
     .opportunity-image-wrap,
@@ -309,45 +339,31 @@
       position: relative;
     }
 
-    .opportunity-image-wrap::before,
-    .experience-media::after,
-    .closing-image-wrap::before {
+    .opportunity-image-wrap::before {
       content: "";
       position: absolute;
-      z-index: 2;
-      border-color: rgba(181,154,106,.58);
-    }
-
-    .opportunity-image-wrap::before {
       width: 42%;
       height: 48%;
       top: -28px;
       left: -28px;
-      border-top: 1px solid;
-      border-left: 1px solid;
+      border-top: 1px solid rgba(181,154,106,.58);
+      border-left: 1px solid rgba(181,154,106,.58);
+      z-index: 2;
     }
 
     .experience-media::after {
+      content: "";
+      position: absolute;
       width: 50%;
       height: 40%;
       right: -18px;
       bottom: -18px;
-      border-right: 1px solid;
-      border-bottom: 1px solid;
-    }
-
-    .opportunity-image,
-    .experience-image,
-    .closing-image {
-      width: 100%;
-      height: 68vh;
-      object-fit: cover;
-      display: block;
-      filter: brightness(.78) saturate(.82);
+      border-right: 1px solid rgba(181,154,106,.58);
+      border-bottom: 1px solid rgba(181,154,106,.58);
+      z-index: 2;
     }
 
     .provenance {
-      padding: 110px 8vw;
       align-items: stretch;
     }
 
@@ -360,15 +376,15 @@
       width: 100%;
       height: 74vh;
       object-fit: cover;
-      filter: brightness(.58) saturate(.72) contrast(1.12);
+      filter: brightness(.55) saturate(.75) contrast(1.14);
     }
 
     .provenance-panel {
       position: absolute;
       left: 0;
       bottom: 0;
-      width: min(760px, 72%);
-      background: rgba(8,8,8,.9);
+      width: min(780px, 76%);
+      background: rgba(8,8,8,.92);
       backdrop-filter: blur(10px);
       padding: 54px 56px 46px;
       border-top: 1px solid rgba(181,154,106,.42);
@@ -419,7 +435,8 @@
 
     .nights {
       padding: 0;
-      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      min-height: 100vh;
+      overflow: hidden;
     }
 
     .nights-image {
@@ -428,41 +445,33 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(.46) saturate(.8);
+      filter: brightness(.42) saturate(.82) contrast(1.1);
     }
 
     .nights::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(5,5,5,.94) 0%, rgba(5,5,5,.58) 46%, rgba(5,5,5,.16) 100%);
+      background: linear-gradient(90deg, rgba(5,5,5,.95) 0%, rgba(5,5,5,.62) 48%, rgba(5,5,5,.2) 100%);
     }
 
     .nights-content {
       position: relative;
       z-index: 2;
-      padding: 0 8vw;
-      max-width: 760px;
+      padding: 120px 8vw;
+      max-width: 800px;
     }
 
     .nights-card {
       margin-top: 34px;
-      max-width: 390px;
+      max-width: 430px;
       padding: 22px 24px;
       border: 1px solid rgba(181,154,106,.35);
-      background: rgba(7,7,7,.36);
+      background: rgba(7,7,7,.48);
       backdrop-filter: blur(4px);
-      color: rgba(238,232,221,.66);
+      color: rgba(238,232,221,.7);
       line-height: 1.75;
       font-size: 12px;
-    }
-
-    .services-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0,.9fr) minmax(420px,1fr);
-      gap: 7vw;
-      align-items: center;
     }
 
     .services-list {
@@ -473,7 +482,7 @@
     }
 
     .service-item {
-      min-height: 130px;
+      min-height: 138px;
       padding: 22px;
       border-right: 1px solid rgba(238,232,221,.15);
       border-bottom: 1px solid rgba(238,232,221,.15);
@@ -505,10 +514,6 @@
     }
 
     .investment-layout {
-      width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0,.85fr) minmax(420px,1.15fr);
-      gap: 7vw;
       align-items: start;
     }
 
@@ -565,14 +570,6 @@
       line-height: 1.65;
     }
 
-    .milestones-layout {
-      width: 100%;
-    }
-
-    .milestones-head {
-      max-width: 730px;
-    }
-
     .timeline {
       margin-top: 58px;
       display: grid;
@@ -612,15 +609,15 @@
 
     .milestone-copy {
       margin-top: 14px;
-      max-width: 230px;
+      max-width: 240px;
       color: rgba(238,232,221,.58);
       font-size: 12px;
       line-height: 1.75;
     }
 
     .closing {
-      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
-      padding-bottom: 42px;
+      min-height: 100vh;
+      padding-bottom: 80px;
     }
 
     .closing-title {
@@ -633,38 +630,16 @@
     }
 
     .closing-image-wrap::before {
+      content: "";
+      position: absolute;
       inset: 10% -18px -18px 12%;
       border: 1px solid rgba(181,154,106,.28);
       z-index: 0;
     }
 
     .closing-image {
-      position: relative;
-      z-index: 1;
       height: 70vh;
       filter: brightness(.86) contrast(1.04);
-    }
-
-    .editorial-button {
-      margin-top: 34px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      border: 1px solid rgba(181,154,106,.65);
-      background: transparent;
-      color: var(--cream);
-      padding: 15px 20px;
-      font-size: 10px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all .28s ease;
-    }
-
-    .editorial-button:hover {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #111;
     }
 
     .footer-line {
@@ -702,13 +677,8 @@
       .milestones,
       .closing,
       .provenance {
-        padding-left: 6vw;
-        padding-right: 6vw;
+        padding: 120px 6vw 80px;
       }
-
-      .hero { padding-top: 130px; }
-
-      .hero-visual { min-height: auto; }
 
       .hero-image,
       .opportunity-image,
@@ -723,19 +693,32 @@
         padding: 38px 34px;
       }
 
-      .provenance-image { height: 56vh; }
+      .provenance-image {
+        height: 56vh;
+      }
 
       .timeline {
         grid-template-columns: repeat(2,1fr);
         row-gap: 24px;
       }
 
-      .side-nav { right: 16px; }
+      .side-nav {
+        right: 16px;
+      }
     }
 
     @media (max-width: 640px) {
-      .site-header { padding: 22px 20px 0; }
-      .section-current { display: none; }
+      .site-header {
+        padding: 22px 20px 0;
+      }
+
+      .section-current {
+        display: none;
+      }
+
+      .side-nav {
+        display: none;
+      }
 
       .hero,
       .split-section,
@@ -745,13 +728,20 @@
       .milestones,
       .closing,
       .provenance {
-        padding-left: 22px;
-        padding-right: 22px;
+        padding: 120px 22px 80px;
       }
 
-      .hero-title { font-size: 58px; }
-      .section-title { font-size: 44px; }
-      .closing-title { font-size: 54px; }
+      .hero-title {
+        font-size: 58px;
+      }
+
+      .section-title {
+        font-size: 44px;
+      }
+
+      .closing-title {
+        font-size: 54px;
+      }
 
       .pillars,
       .services-list,
@@ -760,7 +750,10 @@
         grid-template-columns: 1fr;
       }
 
-      .provenance-panel { padding: 30px 24px; }
+      .provenance-panel {
+        padding: 30px 24px;
+      }
+
       .footer-line {
         left: 22px;
         right: 22px;
@@ -768,224 +761,348 @@
         align-items: flex-start;
       }
 
-      .scroll-cue { display: none; }
-      .hero-chapter { left: 22px; }
+      .scroll-cue {
+        display: none;
+      }
+
+      .hero-chapter {
+        left: 22px;
+      }
     }
   </style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
- </head>
- <body data-template-id="__page-root">
+</head>
+
+<body>
   <div class="page-shell">
-   <header class="site-header" aria-label="Presentation header">
-    <div class="header-inner">
-     <div data-template-id="brand-wordmark" class="brand canva-text"></div>
-     <div data-template-id="header-section-label" id="sectionLabel" class="section-current canva-text"></div>
-    </div>
-    <div class="progress-track" aria-hidden="true">
-     <div id="progressFill" class="progress-fill"></div>
-    </div>
-   </header>
-   <nav class="side-nav" aria-label="Section navigation"><button class="side-dot active" data-target="hero" aria-label="Go to opening section"></button> <button class="side-dot" data-target="opportunity" aria-label="Go to opportunity section"></button> <button class="side-dot" data-target="provenance" aria-label="Go to provenance section"></button> <button class="side-dot" data-target="experience" aria-label="Go to experience section"></button> <button class="side-dot" data-target="nights" aria-label="Go to black nights section"></button> <button class="side-dot" data-target="services" aria-label="Go to partnership section"></button> <button class="side-dot" data-target="investment" aria-label="Go to investment section"></button> <button class="side-dot" data-target="milestones" aria-label="Go to milestones section"></button> <button class="side-dot" data-target="closing" aria-label="Go to closing section"></button>
-   </nav>
-   <main>
-    <section id="hero" class="section hero" data-section-name="I. Opening">
-     <div class="hero-grid">
-      <div class="hero-copy-block">
-       <p data-template-id="hero-kicker" class="editorial-kicker canva-text reveal"></p>
-       <h1 data-template-id="hero-title" class="hero-title serif canva-text reveal"></h1>
-       <p data-template-id="hero-copy" class="hero-copy canva-text reveal"></p><button id="heroCta" class="editorial-button reveal" type="button"> <span data-template-id="hero-cta" class="canva-text"></span> <i data-lucide="arrow-down-right" style="width:16px;height:16px;"></i> </button>
+    <header class="site-header" aria-label="Presentation header">
+      <div class="header-inner">
+        <div id="brandWordmark" class="brand">OBSIDIAN × BUSINESS BOTS</div>
+        <div id="sectionLabel" class="section-current">I. Opening</div>
       </div>
-      <div class="hero-visual reveal"><img data-template-id="hero-image" loading="lazy" class="hero-image canva-image">
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressFill" class="progress-fill"></div>
       </div>
-     </div>
-     <p data-template-id="hero-chapter" class="hero-chapter canva-text"></p>
-     <div class="scroll-cue" aria-hidden="true">
-      <span>Scroll</span><span class="scroll-cue-line"></span>
-     </div>
-    </section>
-    <section id="opportunity" class="section split-section" data-section-name="II. The Opportunity">
-     <div class="split-grid">
-      <div>
-       <p data-template-id="opportunity-eyebrow" class="editorial-kicker canva-text reveal"></p>
-       <h2 data-template-id="opportunity-title" class="section-title serif canva-text reveal"></h2>
-       <p data-template-id="opportunity-copy" class="section-copy canva-text reveal"></p>
-      </div>
-      <div class="opportunity-image-wrap reveal"><img data-template-id="opportunity-image" loading="lazy" class="opportunity-image canva-image">
-      </div>
-     </div>
-    </section>
-    <section id="provenance" class="section provenance" data-section-name="III. Provenance">
-     <div class="provenance-inner"><img data-template-id="provenance-image" loading="lazy" class="provenance-image canva-image reveal">
-      <div class="provenance-panel reveal">
-       <p data-template-id="provenance-eyebrow" class="editorial-kicker canva-text"></p>
-       <h2 data-template-id="provenance-title" class="section-title serif canva-text"></h2>
-       <p data-template-id="provenance-copy" class="section-copy canva-text"></p>
-       <div class="pillars">
-        <div class="pillar">
-         <p data-template-id="pillar-1-number" class="pillar-number canva-text"></p>
-         <h3 data-template-id="pillar-1-title" class="pillar-title canva-text"></h3>
-         <p data-template-id="pillar-1-copy" class="pillar-copy canva-text"></p>
+    </header>
+
+    <nav class="side-nav" aria-label="Section navigation">
+      <button class="side-dot active" data-target="hero"></button>
+      <button class="side-dot" data-target="opportunity"></button>
+      <button class="side-dot" data-target="provenance"></button>
+      <button class="side-dot" data-target="experience"></button>
+      <button class="side-dot" data-target="nights"></button>
+      <button class="side-dot" data-target="services"></button>
+      <button class="side-dot" data-target="investment"></button>
+      <button class="side-dot" data-target="milestones"></button>
+      <button class="side-dot" data-target="closing"></button>
+    </nav>
+
+    <main>
+      <section id="hero" class="section hero" data-section-name="I. Opening">
+        <div class="hero-grid">
+          <div>
+            <p class="editorial-kicker reveal">Strategic Growth & Luxury Experience Proposal</p>
+            <h1 class="hero-title serif reveal">Obsidian Black Nights</h1>
+            <p class="hero-copy reveal">
+              A private luxury experience concept built around Africa’s Premium Cap Classique, where the bottle becomes the icon and the experience becomes the brand.
+            </p>
+            <button id="heroCta" class="editorial-button reveal" type="button">
+              <span>Explore Partnership</span>
+              <i data-lucide="arrow-down-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+
+          <div class="hero-visual reveal">
+            <img
+              class="hero-image"
+              loading="lazy"
+              src="https://res.cloudinary.com/dxhef6dju/image/upload/v1782144450/SnapInsta.to_726645138_17967400617081655_980785469316806366_n_gpphhf.jpg"
+              alt="Obsidian luxury fashion campaign"
+            />
+          </div>
         </div>
-        <div class="pillar">
-         <p data-template-id="pillar-2-number" class="pillar-number canva-text"></p>
-         <h3 data-template-id="pillar-2-title" class="pillar-title canva-text"></h3>
-         <p data-template-id="pillar-2-copy" class="pillar-copy canva-text"></p>
+
+        <p class="hero-chapter">Africa’s Premium Cap Classique</p>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll</span>
+          <span class="scroll-cue-line"></span>
         </div>
-        <div class="pillar">
-         <p data-template-id="pillar-3-number" class="pillar-number canva-text"></p>
-         <h3 data-template-id="pillar-3-title" class="pillar-title canva-text"></h3>
-         <p data-template-id="pillar-3-copy" class="pillar-copy canva-text"></p>
+      </section>
+
+      <section id="opportunity" class="section split-section" data-section-name="II. The Opportunity">
+        <div class="split-grid">
+          <div>
+            <p class="editorial-kicker reveal">The Opportunity</p>
+            <h2 class="section-title serif reveal">Luxury is no longer built by volume. It is built by perception.</h2>
+            <p class="section-copy reveal">
+              Obsidian has the potential to move beyond traditional bottle sales and become a premium hospitality and lifestyle platform. Through private events, curated tables, fashion, gastronomy, art and Afro-House culture, the brand can own a distinctive space within modern African luxury.
+            </p>
+          </div>
+
+          <div class="opportunity-image-wrap reveal">
+            <img
+              class="opportunity-image"
+              loading="lazy"
+              src="https://res.cloudinary.com/dxhef6dju/image/upload/v1782144449/DSC1604-1200x800_vv77u7.jpg"
+              alt="Obsidian celebration and hospitality experience"
+            />
+          </div>
         </div>
-       </div>
-      </div>
-     </div>
-    </section>
-    <section id="experience" class="section experience" data-section-name="IV. The Experience">
-     <div class="experience-grid">
-      <div class="experience-media reveal"><img data-template-id="experience-image" loading="lazy" class="experience-image canva-image">
-      </div>
-      <div>
-       <p data-template-id="experience-eyebrow" class="editorial-kicker canva-text reveal"></p>
-       <h2 data-template-id="experience-title" class="section-title serif canva-text reveal"></h2>
-       <p data-template-id="experience-copy" class="section-copy canva-text reveal"></p>
-       <p data-template-id="experience-note" class="experience-note canva-text reveal"></p>
-      </div>
-     </div>
-    </section>
-    <section id="nights" class="section nights" data-section-name="V. Black Nights"><img data-template-id="nights-image" loading="lazy" class="nights-image canva-image">
-     <div class="nights-content">
-      <p data-template-id="nights-eyebrow" class="editorial-kicker canva-text reveal"></p>
-      <h2 data-template-id="nights-title" class="section-title serif canva-text reveal"></h2>
-      <p data-template-id="nights-copy" class="section-copy canva-text reveal"></p>
-      <div data-template-id="nights-card" class="nights-card canva-card reveal"></div>
-     </div>
-    </section>
-    <section id="services" class="section services" data-section-name="VI. Partnership">
-     <div class="services-grid">
-      <div>
-       <p data-template-id="services-eyebrow" class="editorial-kicker canva-text reveal"></p>
-       <h2 data-template-id="services-title" class="section-title serif canva-text reveal"></h2>
-       <p data-template-id="services-copy" class="section-copy canva-text reveal"></p>
-      </div>
-      <div class="services-list reveal">
-       <div class="service-item">
-        <p data-template-id="service-1-number" class="service-number canva-text"></p>
-        <h3 data-template-id="service-1-title" class="service-title canva-text"></h3>
-        <p data-template-id="service-1-copy" class="service-copy canva-text"></p>
-       </div>
-       <div class="service-item">
-        <p data-template-id="service-2-number" class="service-number canva-text"></p>
-        <h3 data-template-id="service-2-title" class="service-title canva-text"></h3>
-        <p data-template-id="service-2-copy" class="service-copy canva-text"></p>
-       </div>
-       <div class="service-item">
-        <p data-template-id="service-3-number" class="service-number canva-text"></p>
-        <h3 data-template-id="service-3-title" class="service-title canva-text"></h3>
-        <p data-template-id="service-3-copy" class="service-copy canva-text"></p>
-       </div>
-       <div class="service-item">
-        <p data-template-id="service-4-number" class="service-number canva-text"></p>
-        <h3 data-template-id="service-4-title" class="service-title canva-text"></h3>
-        <p data-template-id="service-4-copy" class="service-copy canva-text"></p>
-       </div>
-       <div class="service-item">
-        <p data-template-id="service-5-number" class="service-number canva-text"></p>
-        <h3 data-template-id="service-5-title" class="service-title canva-text"></h3>
-        <p data-template-id="service-5-copy" class="service-copy canva-text"></p>
-       </div>
-       <div class="service-item">
-        <p data-template-id="service-6-number" class="service-number canva-text"></p>
-        <h3 data-template-id="service-6-title" class="service-title canva-text"></h3>
-        <p data-template-id="service-6-copy" class="service-copy canva-text"></p>
-       </div>
-      </div>
-     </div>
-    </section>
-    <section id="investment" class="section investment" data-section-name="VII. Investment">
-     <div class="investment-layout">
-      <div>
-       <p data-template-id="investment-eyebrow" class="editorial-kicker canva-text reveal"></p>
-       <h2 data-template-id="investment-title" class="section-title serif canva-text reveal"></h2>
-       <p data-template-id="investment-copy" class="section-copy canva-text reveal"></p>
-       <div class="investment-figure reveal">
-        <div data-template-id="investment-price" class="investment-price canva-text"></div>
-        <div data-template-id="investment-period" class="investment-period canva-text"></div>
-       </div>
-      </div>
-      <div class="investment-columns reveal">
-       <div class="investment-block">
-        <p data-template-id="investment-includes-title" class="investment-block-title canva-text"></p>
-        <div class="investment-list">
-         <p data-template-id="investment-include-1" class="canva-text"></p>
-         <p data-template-id="investment-include-2" class="canva-text"></p>
-         <p data-template-id="investment-include-3" class="canva-text"></p>
-         <p data-template-id="investment-include-4" class="canva-text"></p>
-         <p data-template-id="investment-include-5" class="canva-text"></p>
+      </section>
+
+      <section id="provenance" class="section provenance" data-section-name="III. Provenance">
+        <div class="provenance-inner">
+          <img
+            class="provenance-image reveal"
+            loading="lazy"
+            src="https://res.cloudinary.com/dxhef6dju/image/upload/v1782144451/SnapInsta.to_654392037_17954857065081655_3859433576759571265_n_yz7zp5.jpg"
+            alt="Volcanic obsidian texture"
+          />
+
+          <div class="provenance-panel reveal">
+            <p class="editorial-kicker">Origin & Material Language</p>
+            <h2 class="section-title serif">Formed through pressure. Refined through craftsmanship.</h2>
+            <p class="section-copy">
+              Born from the rich soils of the Witzenberg Valley of Tulbagh, Western Cape, Obsidian is inspired by volcanic obsidian rock: a symbol of rarity, strength, transformation and timeless elegance.
+            </p>
+
+            <div class="pillars">
+              <div class="pillar">
+                <p class="pillar-number">01</p>
+                <h3 class="pillar-title">African Luxury</h3>
+                <p class="pillar-copy">A premium Cap Classique rooted in African identity, excellence and cultural confidence.</p>
+              </div>
+
+              <div class="pillar">
+                <p class="pillar-number">02</p>
+                <h3 class="pillar-title">Craftsmanship</h3>
+                <p class="pillar-copy">A refined product language built around precision, patience, texture and detail.</p>
+              </div>
+
+              <div class="pillar">
+                <p class="pillar-number">03</p>
+                <h3 class="pillar-title">Experience</h3>
+                <p class="pillar-copy">The bottle becomes a ritual within hospitality, celebration and private luxury moments.</p>
+              </div>
+            </div>
+          </div>
         </div>
-       </div>
-       <div class="investment-block">
-        <p data-template-id="investment-performance-title" class="investment-block-title canva-text"></p>
-        <div class="investment-list">
-         <p data-template-id="investment-performance-1" class="canva-text"></p>
-         <p data-template-id="investment-performance-2" class="canva-text"></p>
-         <p data-template-id="investment-performance-3" class="canva-text"></p>
-         <p data-template-id="investment-note" class="canva-text"></p>
+      </section>
+
+      <section id="experience" class="section experience" data-section-name="IV. The Experience">
+        <div class="experience-grid">
+          <div class="experience-media reveal">
+            <img
+              class="experience-image"
+              loading="lazy"
+              src="https://res.cloudinary.com/dxhef6dju/image/upload/v1782144449/SnapInsta.to_718674866_17965630017081655_7384074349557285515_n_t8qj0e.jpg"
+              alt="Obsidian Nectar ritual presentation"
+            />
+          </div>
+
+          <div>
+            <p class="editorial-kicker reveal">The Experience</p>
+            <h2 class="section-title serif reveal">The bottle enters as a ritual, not as a product.</h2>
+            <p class="section-copy reveal">
+              The Obsidian experience combines chilled bottle service, candlelight, gold reflections, private tables, curated guests and editorial photography. Every detail should feel intentional, elegant and memorable.
+            </p>
+            <p class="experience-note reveal">
+              Fewer moments. Higher quality. Stronger memory.
+            </p>
+          </div>
         </div>
-       </div>
-      </div>
-     </div>
-    </section>
-    <section id="milestones" class="section milestones" data-section-name="VIII. Milestones">
-     <div class="milestones-layout">
-      <div class="milestones-head">
-       <p data-template-id="milestones-eyebrow" class="editorial-kicker canva-text reveal"></p>
-       <h2 data-template-id="milestones-title" class="section-title serif canva-text reveal"></h2>
-       <p data-template-id="milestones-copy" class="section-copy canva-text reveal"></p>
-      </div>
-      <div class="timeline reveal">
-       <div class="milestone">
-        <p data-template-id="milestone-1-period" class="milestone-period canva-text"></p>
-        <h3 data-template-id="milestone-1-title" class="milestone-title canva-text"></h3>
-        <p data-template-id="milestone-1-copy" class="milestone-copy canva-text"></p>
-       </div>
-       <div class="milestone">
-        <p data-template-id="milestone-2-period" class="milestone-period canva-text"></p>
-        <h3 data-template-id="milestone-2-title" class="milestone-title canva-text"></h3>
-        <p data-template-id="milestone-2-copy" class="milestone-copy canva-text"></p>
-       </div>
-       <div class="milestone">
-        <p data-template-id="milestone-3-period" class="milestone-period canva-text"></p>
-        <h3 data-template-id="milestone-3-title" class="milestone-title canva-text"></h3>
-        <p data-template-id="milestone-3-copy" class="milestone-copy canva-text"></p>
-       </div>
-       <div class="milestone">
-        <p data-template-id="milestone-4-period" class="milestone-period canva-text"></p>
-        <h3 data-template-id="milestone-4-title" class="milestone-title canva-text"></h3>
-        <p data-template-id="milestone-4-copy" class="milestone-copy canva-text"></p>
-       </div>
-      </div>
-     </div>
-    </section>
-    <section id="closing" class="section closing" data-section-name="IX. Invitation">
-     <div class="closing-grid">
-      <div>
-       <p data-template-id="closing-eyebrow" class="editorial-kicker canva-text reveal"></p>
-       <h2 data-template-id="closing-title" class="closing-title serif canva-text reveal"></h2>
-       <p data-template-id="closing-copy" class="section-copy canva-text reveal"></p><button id="closingButton" class="editorial-button reveal" type="button"> <span data-template-id="closing-button-label" class="canva-text"></span> <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i> </button>
-      </div>
-      <div class="closing-image-wrap reveal"><img data-template-id="closing-image" loading="lazy" class="closing-image canva-image">
-      </div>
-     </div>
-     <footer class="footer-line"><span data-template-id="footer-note" class="canva-text"></span> <span data-template-id="footer-year" class="canva-text"></span>
-     </footer>
-    </section>
-   </main>
+      </section>
+
+      <section id="nights" class="section nights" data-section-name="V. Black Nights">
+        <img
+          class="nights-image"
+          loading="lazy"
+          src="https://res.cloudinary.com/dxhef6dju/image/upload/v1782144449/52706258134841436_nxytod.jpg"
+          alt="Black Nights luxury dance floor inspiration"
+        />
+
+        <div class="nights-content">
+          <p class="editorial-kicker reveal">Private Event Concept</p>
+          <h2 class="section-title serif reveal">Obsidian Black Nights</h2>
+          <p class="section-copy reveal">
+            A private event format combining Cap Classique, Afro-House, gastronomy, fashion, art and luxury hospitality. The event is designed for selected venues, curated guest lists and premium brand partnerships.
+          </p>
+          <div class="nights-card reveal">
+            Dress code: black, gold and luxury. Music direction inspired by the global Afro-House movement and the cultural influence of artists such as Black Coffee. Artist involvement subject to confirmation.
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section services" data-section-name="VI. Partnership">
+        <div class="services-grid">
+          <div>
+            <p class="editorial-kicker reveal">Business Bots Partnership</p>
+            <h2 class="section-title serif reveal">A complete external brand department.</h2>
+            <p class="section-copy reveal">
+              Business Bots supports Obsidian across strategy, creative direction, premium content, CRM, email, WhatsApp, website, community management, hospitality growth, event concepts and analytics. The model remains flexible month by month, prioritizing the actions that create the greatest brand value.
+            </p>
+          </div>
+
+          <div class="services-list reveal">
+            <div class="service-item">
+              <p class="service-number">01</p>
+              <h3 class="service-title">Strategy</h3>
+              <p class="service-copy">Monthly roadmap, campaign planning, KPIs and brand growth priorities.</p>
+            </div>
+
+            <div class="service-item">
+              <p class="service-number">02</p>
+              <h3 class="service-title">Creative Direction</h3>
+              <p class="service-copy">Moodboards, campaign concepts, art direction and visual consistency.</p>
+            </div>
+
+            <div class="service-item">
+              <p class="service-number">03</p>
+              <h3 class="service-title">Premium Content</h3>
+              <p class="service-copy">Fewer assets, higher production value, stronger luxury perception.</p>
+            </div>
+
+            <div class="service-item">
+              <p class="service-number">04</p>
+              <h3 class="service-title">CRM & Communication</h3>
+              <p class="service-copy">Email, WhatsApp, VIP lists, launch campaigns and customer journeys.</p>
+            </div>
+
+            <div class="service-item">
+              <p class="service-number">05</p>
+              <h3 class="service-title">Hospitality Growth</h3>
+              <p class="service-copy">Venue outreach, partnership material and premium positioning support.</p>
+            </div>
+
+            <div class="service-item">
+              <p class="service-number">06</p>
+              <h3 class="service-title">Reporting</h3>
+              <p class="service-copy">Monthly analytics, performance review and strategic recommendations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="investment" class="section investment" data-section-name="VII. Investment">
+        <div class="investment-layout">
+          <div>
+            <p class="editorial-kicker reveal">Partnership Investment</p>
+            <h2 class="section-title serif reveal">Flexible structure. Premium execution.</h2>
+            <p class="section-copy reveal">
+              The partnership is designed for quality over quantity. Business Bots operates as a dedicated external team focused on brand value, hospitality growth, content quality, CRM and experience development.
+            </p>
+
+            <div class="investment-figure reveal">
+              <div class="investment-price">€5,800</div>
+              <div class="investment-period">Per month</div>
+            </div>
+          </div>
+
+          <div class="investment-columns reveal">
+            <div class="investment-block">
+              <p class="investment-block-title">Included</p>
+              <div class="investment-list">
+                <p>Dedicated 3-person team.</p>
+                <p>160–240 monthly hours.</p>
+                <p>Strategy, creative direction and premium content.</p>
+                <p>CRM, email, WhatsApp and website support.</p>
+                <p>Hospitality growth and event concept development.</p>
+              </div>
+            </div>
+
+            <div class="investment-block">
+              <p class="investment-block-title">Performance Incentives</p>
+              <div class="investment-list">
+                <p>10% commission on first partnership revenue generated through Business Bots.</p>
+                <p>5% on first-year revenue from distribution agreements introduced and closed through Business Bots.</p>
+                <p>10–15% of net profit from Obsidian Black Nights or private events supported by Business Bots.</p>
+                <p>Third-party expenses excluded: photographers, videographers, paid ads, venues, artists, influencers, printing and travel.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="milestones" class="section milestones" data-section-name="VIII. Milestones">
+        <div class="milestones-layout">
+          <div class="milestones-head">
+            <p class="editorial-kicker reveal">Growth Milestones</p>
+            <h2 class="section-title serif reveal">A roadmap from brand presence to cultural platform.</h2>
+            <p class="section-copy reveal">
+              The first year should focus on building the operational foundation, improving brand perception, creating the private experience format and developing the hospitality network.
+            </p>
+          </div>
+
+          <div class="timeline reveal">
+            <div class="milestone">
+              <p class="milestone-period">Months 1–3</p>
+              <h3 class="milestone-title">Foundation</h3>
+              <p class="milestone-copy">Brand audit, content system, CRM, website updates and hospitality outreach structure.</p>
+            </div>
+
+            <div class="milestone">
+              <p class="milestone-period">Months 3–6</p>
+              <h3 class="milestone-title">Visibility</h3>
+              <p class="milestone-copy">Premium campaigns, direct communication system, first venue conversations and content library.</p>
+            </div>
+
+            <div class="milestone">
+              <p class="milestone-period">Months 6–12</p>
+              <h3 class="milestone-title">Experiences</h3>
+              <p class="milestone-copy">First Obsidian Black Nights concept, hospitality activations, private event system and VIP database.</p>
+            </div>
+
+            <div class="milestone">
+              <p class="milestone-period">Year 2</p>
+              <h3 class="milestone-title">Scale</h3>
+              <p class="milestone-copy">Recurring events, larger partnerships, international hospitality opportunities and luxury ecosystem.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="closing" class="section closing" data-section-name="IX. Invitation">
+        <div class="closing-grid">
+          <div>
+            <p class="editorial-kicker reveal">Partnership Proposal</p>
+            <h2 class="closing-title serif reveal">Building the future of African luxury together.</h2>
+            <p class="section-copy reveal">
+              Business Bots proposes a strategic brand operations partnership designed to help Obsidian evolve from Africa’s Premium Cap Classique into a luxury hospitality, culture and experience platform.
+            </p>
+            <button id="closingButton" class="editorial-button reveal" type="button">
+              <span>Back To Opening</span>
+              <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+
+          <div class="closing-image-wrap reveal">
+            <img
+              class="closing-image"
+              loading="lazy"
+              src="https://res.cloudinary.com/dxhef6dju/image/upload/v1782144451/SnapInsta.to_640398023_18438399424118009_3023253071674710224_n_ytypwb.jpg"
+              alt="Obsidian Brut and Nectar collection"
+            />
+          </div>
+        </div>
+
+        <footer class="footer-line">
+          <span>Strategic Growth & Brand Operations Proposal</span>
+          <span>Obsidian / 2026</span>
+        </footer>
+      </section>
+    </main>
   </div>
-  <script src="/_sdk/editing_sdk.js"></script>
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
+
+      const setViewportHeight = () => {
+        document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+      };
+
+      setViewportHeight();
+      window.addEventListener('resize', setViewportHeight);
 
       const sections = [...document.querySelectorAll('.section')];
       const dots = [...document.querySelectorAll('.side-dot')];
@@ -1012,7 +1129,7 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) entry.target.classList.add('visible');
         });
-      }, { threshold: 0.14 });
+      }, { threshold: 0.12 });
 
       revealEls.forEach(el => revealObserver.observe(el));
 
@@ -1020,9 +1137,11 @@
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const percent = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
-        progressFill.style.width = percent + '%';
+
+        if (progressFill) progressFill.style.width = `${percent}%`;
 
         let activeIndex = 0;
+
         sections.forEach((section, index) => {
           const rect = section.getBoundingClientRect();
           if (rect.top <= window.innerHeight * 0.45) activeIndex = index;
@@ -1041,5 +1160,5 @@
       window.addEventListener('resize', updateScrollState);
     });
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0fc96a2717dcbcf',t:'MTc4MjE0NTMxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
