@@ -11,13 +11,13 @@
 
 <style>
 :root {
-  --ink: #090909;
-  --ink-soft: #11100f;
-  --cream: #eee8dd;
-  --muted: #aaa197;
-  --gold: #b59a6a;
-  --gold-light: #d4ba8a;
-  --line: rgba(238,232,221,.16);
+  --ink: #000000;
+  --ink-soft: #060606;
+  --cream: #ffffff;
+  --muted: #cfcfcf;
+  --gold: #c6a662;
+  --gold-light: #e0c98e;
+  --line: rgba(255,255,255,.16);
   --glass: rgba(255,255,255,.035);
 }
 
@@ -55,9 +55,9 @@ button { font-family: inherit; cursor: pointer; }
 .page {
   position: relative;
   background:
-    radial-gradient(circle at 14% 10%, rgba(181,154,106,.09), transparent 30%),
-    radial-gradient(circle at 88% 6%, rgba(181,154,106,.05), transparent 24%),
-    linear-gradient(180deg, #090909, #050505);
+    radial-gradient(circle at 14% 10%, rgba(198,166,98,.07), transparent 30%),
+    radial-gradient(circle at 88% 6%, rgba(198,166,98,.04), transparent 24%),
+    #000000;
 }
 
 /* ── HEADER ── */
@@ -374,7 +374,8 @@ p {
 .product-card img {
   height: 500px;
   object-fit: contain;
-  background: #f5f3ee;
+  background: #000000;
+  border: 1px solid rgba(198,166,98,.18);
   padding: 28px;
   margin-bottom: 24px;
   filter: contrast(1.04);
